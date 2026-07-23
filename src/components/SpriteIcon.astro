@@ -1,0 +1,46 @@
+---
+// Crops the first ("down_0") frame out of a public/sprites/<name>/sheet.png
+// sheet and blows it up with pixelated scaling for use as a portrait icon.
+// Frame offsets come from each sheet's sheet.json (all start at x:1, y:1).
+interface Props {
+  sheet: string;
+  width: number;
+  height: number;
+  scale?: number;
+  alt: string;
+}
+
+const { sheet, width, height, scale = 3, alt } = Astro.props;
+---
+
+<span
+  class="sprite-icon"
+  role="img"
+  aria-label={alt}
+  style={`width:${width * scale}px;height:${height * scale}px;`}
+>
+  <span
+    class="sprite-icon-crop"
+    style={`
+      width:${width}px;
+      height:${height}px;
+      background-image:url(/sprites/${sheet}/sheet.png);
+      background-position:-1px -1px;
+      transform:scale(${scale});
+    `}
+  ></span>
+</span>
+
+<style>
+  .sprite-icon {
+    display: inline-block;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .sprite-icon-crop {
+    display: block;
+    transform-origin: top left;
+    image-rendering: pixelated;
+    background-repeat: no-repeat;
+  }
+</style>

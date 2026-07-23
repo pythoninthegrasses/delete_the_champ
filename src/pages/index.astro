@@ -1,0 +1,376 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpriteIcon from '../components/SpriteIcon.astro';
+import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
+---
+
+<Layout
+  title="llmao — Low-Latency Massive Arena Online"
+  description="A five-on-five lane-and-jungle MOBA. No login, no client — pick a nickname, share a room code, and own the Rift Colossus."
+>
+  <main class="hero">
+    <div class="bg-glow"></div>
+    <section class="hero-content panel">
+      <header class="logo">
+        <div class="brand">
+          <span class="brand-mark glow-text">llmao</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">Low-Latency Massive Arena Online</span>
+        </div>
+        <div class="meta-row">
+          <span class="hud-tag">5v5</span>
+          <span class="hud-tag">no client</span>
+          <span class="hud-tag">room codes</span>
+        </div>
+      </header>
+
+      <h1>Five-on-five. Slow &amp; sharp.</h1>
+      <p class="lede">
+        The classic lane-and-jungle MOBA — rethemed from scratch. Six handcrafted
+        champions, a three-lane map with camps and pits. Bring a friend, share a
+        room code, and own the Rift Colossus.
+      </p>
+
+      <div class="cta-row">
+        <span class="btn">Coming soon</span>
+        <span class="text-dim cta-note">No install. No login. Just a nickname and a room code.</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="section champions">
+    <h2>Champions</h2>
+    <p class="section-lede text-dim">
+      Six launch champions, one per lane role, each with a passive and an ultimate
+      that defines how their lane plays out.
+    </p>
+    <div class="champion-grid">
+      {
+        CHAMPIONS.map((champ) => (
+          <article class="champion-card panel">
+            <div class="champion-head">
+              <SpriteIcon
+                sheet={champ.sprite.sheet}
+                width={champ.sprite.width}
+                height={champ.sprite.height}
+                alt={`${champ.name} sprite`}
+              />
+              <div>
+                <h3>{champ.name}</h3>
+                <p class="champion-meta text-dim">
+                  {champ.role} &middot; {champ.analogue}
+                </p>
+              </div>
+            </div>
+            <dl class="champion-abilities">
+              <div>
+                <dt>Passive &mdash; {champ.passive.name}</dt>
+                <dd>{champ.passive.description}</dd>
+              </div>
+              <div>
+                <dt>Ultimate &mdash; {champ.ultimate.name}</dt>
+                <dd>{champ.ultimate.description}</dd>
+              </div>
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section map-section">
+    <h2>The map</h2>
+    <div class="map-layout">
+      <img
+        src="/textures/map/summoners-rift.jpg"
+        alt="Procedurally rendered three-lane map with river, jungle, and mirrored bases"
+        class="map-image panel"
+        loading="lazy"
+      />
+      <div class="map-copy">
+        <ul class="feature-list">
+          {MAP_FEATURES.map((feature) => <li>{feature}</li>)}
+        </ul>
+        <h3>Epic monsters</h3>
+        <div class="objective-grid">
+          {
+            EPIC_MONSTERS.map((mon) => (
+              <div class="objective-card panel">
+                <div class="objective-head">
+                  <span class="objective-name">{mon.label}</span>
+                  <span class="hud-tag">{mon.analogue}</span>
+                </div>
+                <dl class="objective-stats">
+                  <div>
+                    <dt>HP</dt>
+                    <dd>{mon.hp.toLocaleString()}</dd>
+                  </div>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>{mon.damage}</dd>
+                  </div>
+                  <div>
+                    <dt>Respawn</dt>
+                    <dd>{mon.respawnMinutes}m</dd>
+                  </div>
+                  <div>
+                    <dt>Team buff</dt>
+                    <dd>{mon.teamBuff}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section room-code panel">
+    <h2>No login. No client. Just a room code.</h2>
+    <p class="text-dim">
+      No login. No tracking. Pick a nickname and you're in &mdash; it lives only
+      in your browser's <code>localStorage</code>, so reloading keeps your seat.
+      Bring a friend, share a room code, and own the Rift Colossus.
+    </p>
+  </section>
+
+  <footer class="site-footer text-dim">
+    <p>llmao &mdash; Low-Latency Massive Arena Online. Teaser build.</p>
+  </footer>
+
+  <style>
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .bg-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 25% 20%, rgba(74, 217, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(163, 107, 255, 0.18), transparent 40%);
+      animation: pulse 8s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes pulse {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.05);
+      }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      width: 100%;
+      padding: 2.4rem 2.8rem;
+      display: grid;
+      gap: 1.4rem;
+    }
+    .logo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .brand-mark {
+      font-weight: 900;
+      font-size: 2.2rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-sep {
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 1.2rem;
+    }
+    .brand-sub {
+      color: var(--fg-dim);
+      font-size: 0.95rem;
+    }
+    .meta-row {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+      margin: 0;
+    }
+    .lede {
+      color: var(--fg-dim);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin: 0;
+      max-width: 60ch;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cta-note {
+      font-size: 0.9rem;
+    }
+
+    .section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+    }
+    .section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 0.5rem;
+    }
+    .section-lede {
+      margin: 0 0 2rem;
+      max-width: 65ch;
+    }
+
+    .champion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .champion-card {
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .champion-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .champion-head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .champion-meta {
+      margin: 0.2rem 0 0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .champion-abilities {
+      margin: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+    .champion-abilities dt {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .champion-abilities dd {
+      margin: 0;
+      color: var(--fg-dim);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .map-image {
+      width: 100%;
+      border-radius: 12px;
+      padding: 0;
+      object-fit: cover;
+    }
+    .feature-list {
+      margin: 0 0 1.6rem;
+      padding-left: 1.2rem;
+      color: var(--fg-dim);
+      display: grid;
+      gap: 0.5rem;
+      line-height: 1.4;
+    }
+    .map-copy h3 {
+      margin: 0 0 0.8rem;
+      font-size: 1.1rem;
+    }
+    .objective-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .objective-card {
+      padding: 1rem 1.2rem;
+    }
+    .objective-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+    .objective-name {
+      font-weight: 700;
+    }
+    .objective-stats {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+    }
+    .objective-stats dt {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--fg-dim);
+      margin-bottom: 0.15rem;
+    }
+    .objective-stats dd {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .room-code {
+      max-width: 1080px;
+      margin: 0 auto 3.5rem;
+      padding: 2.2rem 2.6rem;
+    }
+    .room-code h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.4rem;
+    }
+    .room-code p {
+      margin: 0;
+      max-width: 70ch;
+      line-height: 1.5;
+    }
+    .room-code code {
+      color: var(--accent);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+  </style>
+</Layout>
