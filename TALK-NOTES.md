@@ -9,7 +9,7 @@ All three branches start from the same commit (`chore: scaffold llmao teaser
 demo baseline`) or its descendants, get the identical brief (`PROMPT.md`), and
 were built by fresh Sonnet 5 agents with no web search / no internet access.
 
-```
+```text
 main
  └─ no-skills   (plain build, no skills)
      ├─ skills       (+ astro, chrome-devtools-axi)
