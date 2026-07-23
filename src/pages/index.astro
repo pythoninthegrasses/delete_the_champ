@@ -1,0 +1,316 @@
+---
+import Base from '../layouts/Base.astro';
+import ChampionCard from '../components/ChampionCard.astro';
+import { CHAMPIONS, OBJECTIVES } from '../data/champions';
+
+const description =
+  'llmao — Low-Latency Massive Arena Online. A five-on-five lane-and-jungle MOBA. No login, no client — pick a nickname, share a room code, and own the Rift Colossus.';
+---
+
+<Base title="llmao — Low-Latency Massive Arena Online" description={description}>
+  <main class="hero">
+    <div class="bg-glow"></div>
+    <section class="hero-content panel">
+      <header class="logo">
+        <div class="brand">
+          <span class="brand-mark glow-text">llmao</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">Low-Latency Massive Arena Online</span>
+        </div>
+        <div class="meta-row">
+          <span class="hud-tag">5v5</span>
+          <span class="hud-tag">no client</span>
+          <span class="hud-tag">room codes</span>
+        </div>
+      </header>
+
+      <h1>Five-on-five. Slow &amp; sharp.</h1>
+      <p class="lede">
+        The classic lane-and-jungle MOBA — rethemed from scratch. Six handcrafted
+        champions, a three-lane map with camps and pits. Bring a friend, share a
+        room code, and own the Rift Colossus.
+      </p>
+
+      <div class="cta-row">
+        <span class="btn">Coming soon</span>
+        <span class="text-dim cta-note">No install. No login. Just a nickname and a room code.</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="section champions">
+    <h2>Champions</h2>
+    <p class="section-lede text-dim">
+      Six launch champions, one per lane role, each with a passive and an ultimate
+      that defines how their lane plays out.
+    </p>
+    <div class="champion-grid">
+      {CHAMPIONS.map((champion) => <ChampionCard champion={champion} />)}
+    </div>
+  </section>
+
+  <section class="section map-section">
+    <h2>The map</h2>
+    <div class="map-layout">
+      <img
+        src="/textures/map/summoners-rift.jpg"
+        alt="Procedurally rendered three-lane map with river, jungle, and mirrored bases"
+        class="map-image panel"
+        loading="lazy"
+      />
+      <div class="map-copy">
+        <ul class="feature-list">
+          <li>Three-lane map with a superellipse lane loop, meandering river, and mirrored bases</li>
+          <li>Jungle camps and brush lobes cut into four quadrants around the lanes</li>
+          <li>Two contested epic-monster pits carved into river alcoves, one per side of the map</li>
+        </ul>
+        <h3>Epic monsters</h3>
+        <div class="objective-grid">
+          {
+            OBJECTIVES.map((objective) => (
+              <div class="objective-card panel">
+                <div class="objective-head">
+                  <span class="objective-name">{objective.label}</span>
+                  <span class="hud-tag">{objective.analogue}</span>
+                </div>
+                <dl class="objective-stats">
+                  <div>
+                    <dt>HP</dt>
+                    <dd>{objective.hp.toLocaleString()}</dd>
+                  </div>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>{objective.damage}</dd>
+                  </div>
+                  <div>
+                    <dt>Respawn</dt>
+                    <dd>{objective.respawnMinutes}m</dd>
+                  </div>
+                  <div>
+                    <dt>Team buff</dt>
+                    <dd>{objective.teamBuff}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section room-code panel">
+    <h2>No login. No client. Just a room code.</h2>
+    <p class="text-dim">
+      No login. No tracking. Pick a nickname and you're in &mdash; it lives only
+      in your browser's <code>localStorage</code>, so reloading keeps your seat.
+      Bring a friend, share a room code, and own the Rift Colossus.
+    </p>
+  </section>
+
+  <footer class="site-footer text-dim">
+    <p>llmao &mdash; Low-Latency Massive Arena Online. Teaser build.</p>
+  </footer>
+</Base>
+
+<style>
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 25% 20%, rgba(74, 217, 255, 0.18), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(163, 107, 255, 0.18), transparent 40%);
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    width: 100%;
+    padding: 2.4rem 2.8rem;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .brand-mark {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+  }
+  .brand-sep {
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 1.2rem;
+  }
+  .brand-sub {
+    color: var(--fg-dim);
+    font-size: 0.95rem;
+  }
+  .meta-row {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    color: var(--fg-dim);
+    max-width: 60ch;
+    line-height: 1.55;
+    font-size: 1.05rem;
+  }
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+  .cta-note {
+    font-size: 0.9rem;
+  }
+
+  .section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .section h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 0 0 0.6rem;
+  }
+  .section-lede {
+    max-width: 60ch;
+    line-height: 1.55;
+    margin-bottom: 2rem;
+  }
+
+  .champion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .map-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding: 0.5rem;
+  }
+  .map-copy {
+    display: grid;
+    gap: 1.2rem;
+  }
+  .feature-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--fg-dim);
+    line-height: 1.6;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .map-copy h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .objective-grid {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .objective-card {
+    padding: 1rem 1.2rem;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .objective-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .objective-name {
+    font-weight: 700;
+  }
+  .objective-stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+  .objective-stats dt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-dim);
+    margin: 0;
+  }
+  .objective-stats dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+  }
+
+  .room-code {
+    max-width: 1080px;
+    margin: 0 auto 4rem;
+    padding: 2.4rem 2.8rem;
+    text-align: center;
+    display: grid;
+    gap: 0.8rem;
+    justify-items: center;
+  }
+  .room-code p {
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+  .room-code code {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 720px) {
+    .map-layout {
+      grid-template-columns: 1fr;
+    }
+    .objective-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

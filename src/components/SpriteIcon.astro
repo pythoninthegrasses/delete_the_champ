@@ -1,0 +1,39 @@
+---
+import spriteSheets from '../data/sprite-frames.json';
+
+interface Props {
+  sprite: string;
+  frame: string;
+  label: string;
+  scale?: number;
+}
+
+const { sprite, frame, label, scale = 3 } = Astro.props;
+const sheet = (spriteSheets as Record<string, Record<string, { x: number; y: number; w: number; h: number }>>)[
+  sprite
+];
+const f = sheet[frame];
+const width = f.w * scale;
+const height = f.h * scale;
+---
+
+<span class="sprite-icon" role="img" aria-label={`${label} sprite`} style={`width:${width}px;height:${height}px;`}>
+  <span
+    class="sprite-icon-crop"
+    style={`width:${f.w}px;height:${f.h}px;background-image:url(/sprites/${sprite}/sheet.png);background-position:-${f.x}px -${f.y}px;transform:scale(${scale});`}
+  ></span>
+</span>
+
+<style>
+  .sprite-icon {
+    display: inline-block;
+    overflow: hidden;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+  }
+  .sprite-icon-crop {
+    display: block;
+    transform-origin: top left;
+    image-rendering: pixelated;
+  }
+</style>

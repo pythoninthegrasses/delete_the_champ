@@ -1,0 +1,93 @@
+---
+import SpriteIcon from './SpriteIcon.astro';
+import type { ChampionSummary } from '../data/champions';
+
+interface Props {
+  champion: ChampionSummary;
+}
+
+const { champion } = Astro.props;
+---
+
+<article class="champion-card panel">
+  <div class="champion-head">
+    {
+      champion.sprite ? (
+        <SpriteIcon sprite={champion.sprite} frame={champion.frame} label={champion.name} />
+      ) : (
+        <span
+          class="hue-badge"
+          role="img"
+          aria-label={`${champion.name} sprite (unreleased — no character art yet)`}
+          style={`background: hsl(${champion.hue} 70% 32%); box-shadow: inset 0 0 0 1px hsl(${champion.hue} 70% 55% / 0.5);`}
+        >
+          {champion.name[0]}
+        </span>
+      )
+    }
+    <div>
+      <h3>{champion.name}</h3>
+      <p class="champion-meta text-dim">{champion.role} &middot; {champion.roleLabel}</p>
+    </div>
+  </div>
+  <dl class="champion-abilities">
+    <div>
+      <dt>Passive &mdash; {champion.passiveName}</dt>
+      <dd>{champion.passiveDesc}</dd>
+    </div>
+    <div>
+      <dt>Ultimate &mdash; {champion.ultimateName}</dt>
+      <dd>{champion.ultimateDesc}</dd>
+    </div>
+  </dl>
+</article>
+
+<style>
+  .champion-card {
+    padding: 1.4rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .champion-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hue-badge {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--fg);
+  }
+  .champion-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .champion-meta {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .champion-abilities {
+    margin: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .champion-abilities dt {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+  .champion-abilities dd {
+    margin: 0.2rem 0 0;
+    color: var(--fg-dim);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+</style>
