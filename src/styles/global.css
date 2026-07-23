@@ -16,6 +16,10 @@
   --gold: #ffd54a;
   --blue: #4aaaff;
   --red: #ff6b6b;
+  /* Data/HUD role: room codes, stat readouts, role tags — anything the
+   * player would expect to read as a fixed-width game-UI value. */
+  --font-mono:
+    ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 }
 
 * {
@@ -81,21 +85,22 @@ img {
 
 .hud-tag {
   display: inline-block;
+  font-family: var(--font-mono);
   background: rgba(74, 217, 255, 0.1);
   border: 1px solid rgba(74, 217, 255, 0.25);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--accent);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
+/* Solid-color emphasis for the wordmark: a single accent hue plus a soft
+ * matched glow, never a background-clip gradient run through text. */
 .glow-text {
-  background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
+  text-shadow: 0 0 22px rgba(74, 217, 255, 0.35);
 }
 
 .sr-only {

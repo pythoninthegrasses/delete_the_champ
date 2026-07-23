@@ -44,11 +44,11 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
       Six launch champions, one per lane role, each with a passive and an ultimate
       that defines how their lane plays out.
     </p>
-    <div class="champion-grid">
+    <div class="champion-roster panel">
       {
         CHAMPIONS.map((champ) => (
-          <article class="champion-card panel">
-            <div class="champion-head">
+          <article class="champion-row">
+            <div class="champion-id">
               <SpriteIcon
                 sheet={champ.sprite.sheet}
                 width={champ.sprite.width}
@@ -58,7 +58,7 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
               <div>
                 <h3>{champ.name}</h3>
                 <p class="champion-meta text-dim">
-                  {champ.role} &middot; {champ.analogue}
+                  <span class="hud-tag">{champ.role}</span> {champ.analogue}
                 </p>
               </div>
             </div>
@@ -92,32 +92,33 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
           {MAP_FEATURES.map((feature) => <li>{feature}</li>)}
         </ul>
         <h3>Epic monsters</h3>
-        <div class="objective-grid">
+        <div class="objective-ledger panel">
+          <div class="ledger-row ledger-head text-dim" aria-hidden="true">
+            <span>Monster</span>
+            <span>HP</span>
+            <span>Damage</span>
+            <span>Respawn</span>
+            <span>Team buff</span>
+          </div>
           {
             EPIC_MONSTERS.map((mon) => (
-              <div class="objective-card panel">
-                <div class="objective-head">
-                  <span class="objective-name">{mon.label}</span>
+              <div class="ledger-row">
+                <span class="mon-name" data-label="Monster">
+                  {mon.label}
                   <span class="hud-tag">{mon.analogue}</span>
-                </div>
-                <dl class="objective-stats">
-                  <div>
-                    <dt>HP</dt>
-                    <dd>{mon.hp.toLocaleString()}</dd>
-                  </div>
-                  <div>
-                    <dt>Damage</dt>
-                    <dd>{mon.damage}</dd>
-                  </div>
-                  <div>
-                    <dt>Respawn</dt>
-                    <dd>{mon.respawnMinutes}m</dd>
-                  </div>
-                  <div>
-                    <dt>Team buff</dt>
-                    <dd>{mon.teamBuff}</dd>
-                  </div>
-                </dl>
+                </span>
+                <span class="mon-stat" data-label="HP">
+                  {mon.hp.toLocaleString()}
+                </span>
+                <span class="mon-stat" data-label="Damage">
+                  {mon.damage}
+                </span>
+                <span class="mon-stat" data-label="Respawn">
+                  {mon.respawnMinutes}m
+                </span>
+                <span class="mon-buff" data-label="Team buff">
+                  {mon.teamBuff}
+                </span>
               </div>
             ))
           }
@@ -152,17 +153,17 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 25% 20%, rgba(74, 217, 255, 0.18), transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(163, 107, 255, 0.18), transparent 40%);
-      animation: pulse 8s ease-in-out infinite alternate;
+        radial-gradient(ellipse 60% 45% at 20% 15%, rgba(74, 217, 255, 0.16), transparent 65%),
+        radial-gradient(ellipse 40% 35% at 85% 80%, rgba(163, 107, 255, 0.12), transparent 65%);
+      animation: drift 14s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
       z-index: 0;
     }
-    @keyframes pulse {
+    @keyframes drift {
       from {
-        transform: scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
       }
       to {
-        transform: scale(1.05);
+        transform: translate3d(-1.5%, 1.5%, 0) scale(1.06);
       }
     }
     .hero-content {
@@ -208,6 +209,8 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
     h1 {
       font-size: clamp(2rem, 5vw, 3.4rem);
       line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       margin: 0;
     }
     .lede {
@@ -234,6 +237,8 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
     }
     .section h2 {
       font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 0 0 0.5rem;
     }
     .section-lede {
@@ -241,38 +246,53 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
       max-width: 65ch;
     }
 
-    .champion-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.2rem;
+    /* One continuous roster panel, rows divided by hairlines rather than a
+     * grid of repeated icon+heading+text cards — reads as a champion-select
+     * list, not a marketing-template grid. */
+    .champion-roster {
+      padding: 0;
+      overflow: hidden;
     }
-    .champion-card {
-      padding: 1.4rem;
+    .champion-row {
       display: grid;
-      gap: 1rem;
+      grid-template-columns: minmax(200px, 240px) 1fr;
+      gap: 1.6rem;
+      align-items: center;
+      padding: 1.3rem 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .champion-head {
+    .champion-row:last-child {
+      border-bottom: 0;
+    }
+    .champion-row:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .champion-id {
       display: flex;
       align-items: center;
       gap: 1rem;
+      min-width: 0;
     }
-    .champion-head h3 {
+    .champion-id h3 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
+      font-weight: 700;
     }
     .champion-meta {
-      margin: 0.2rem 0 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.3rem 0 0;
       font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
     .champion-abilities {
       margin: 0;
       display: grid;
-      gap: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1.4rem;
     }
     .champion-abilities dt {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 0.2rem;
@@ -280,8 +300,17 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
     .champion-abilities dd {
       margin: 0;
       color: var(--fg-dim);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.4;
+    }
+    @media (max-width: 760px) {
+      .champion-row {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .champion-abilities {
+        grid-template-columns: 1fr;
+      }
     }
 
     .map-layout {
@@ -313,40 +342,72 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
       margin: 0 0 0.8rem;
       font-size: 1.1rem;
     }
-    .objective-grid {
+    /* A stat ledger, not a second set of icon+heading+text cards: one row
+     * per monster, numeric columns set in the HUD monospace so values
+     * align like a real readout. */
+    .objective-ledger {
+      padding: 0.4rem 0;
+      overflow: hidden;
+    }
+    .ledger-row {
       display: grid;
-      gap: 1rem;
-    }
-    .objective-card {
-      padding: 1rem 1.2rem;
-    }
-    .objective-head {
-      display: flex;
+      grid-template-columns: 1.6fr 0.9fr 0.9fr 0.9fr 1.1fr;
+      gap: 0.6rem;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-bottom: 0.7rem;
+      padding: 0.75rem 1.2rem;
     }
-    .objective-name {
-      font-weight: 700;
-    }
-    .objective-stats {
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-    }
-    .objective-stats dt {
-      font-size: 0.7rem;
+    .ledger-head {
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--fg-dim);
-      margin-bottom: 0.15rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.6rem;
     }
-    .objective-stats dd {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 600;
+    .ledger-row:not(.ledger-head):nth-of-type(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .mon-name {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+    }
+    .mon-stat {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .mon-buff {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--fg-dim);
+    }
+    @media (max-width: 620px) {
+      .ledger-head {
+        display: none;
+      }
+      .ledger-row {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .ledger-row:last-child {
+        border-bottom: 0;
+      }
+      .ledger-row > span {
+        display: grid;
+        gap: 0.15rem;
+      }
+      .ledger-row > span::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--fg-dim);
+        font-family: var(--font-mono);
+      }
+      .mon-name {
+        grid-column: 1 / -1;
+      }
     }
 
     .room-code {
