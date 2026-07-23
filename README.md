@@ -55,5 +55,4 @@ git checkout no-skills   # or: git checkout skills
 then run a fresh Claude Code session (Sonnet 5, web search disabled) with
 `PROMPT.md` as the task.
 
-See `TALK-NOTES.md` (on `main`) for the observed contrast between the two
-builds.
+See `NOTES.md` (on `main`) for the observed contrast between the branches.
