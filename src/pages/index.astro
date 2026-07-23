@@ -49,12 +49,27 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
         CHAMPIONS.map((champ) => (
           <article class="champion-row">
             <div class="champion-id">
-              <SpriteIcon
-                sheet={champ.sprite.sheet}
-                width={champ.sprite.width}
-                height={champ.sprite.height}
-                alt={`${champ.name} sprite`}
-              />
+              <div class="champion-portrait">
+                {
+                  champ.sprite ? (
+                    <SpriteIcon
+                      sheet={champ.sprite.sheet}
+                      width={champ.sprite.width}
+                      height={champ.sprite.height}
+                      alt={`${champ.name} sprite`}
+                    />
+                  ) : (
+                    <span
+                      class="hue-badge"
+                      role="img"
+                      aria-label={`${champ.name} sprite (unreleased — no character art yet)`}
+                      style={`background: hsl(${champ.hue} 70% 32%); box-shadow: inset 0 0 0 1px hsl(${champ.hue} 70% 55% / 0.5);`}
+                    >
+                      {champ.name[0]}
+                    </span>
+                  )
+                }
+              </div>
               <div>
                 <h3>{champ.name}</h3>
                 <p class="champion-meta text-dim">
@@ -272,6 +287,24 @@ import { CHAMPIONS, EPIC_MONSTERS, MAP_FEATURES } from '../data/content';
       align-items: center;
       gap: 1rem;
       min-width: 0;
+    }
+    .champion-portrait {
+      flex-shrink: 0;
+      width: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hue-badge {
+      flex-shrink: 0;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--fg);
     }
     .champion-id h3 {
       margin: 0;

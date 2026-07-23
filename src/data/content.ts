@@ -10,7 +10,11 @@ export interface ChampionSummary {
   name: string;
   role: string;
   analogue: string;
-  sprite: { sheet: string; width: number; height: number };
+  /** Null when no matching character sheet ships in public/sprites — falls
+   *  back to a hue-tinted monogram badge instead of a mismatched sprite. */
+  sprite: { sheet: string; width: number; height: number } | null;
+  /** hue from reference/src/lib/shared/champions.ts, used by the fallback badge. */
+  hue: number;
   passive: { name: string; description: string };
   ultimate: { name: string; description: string };
 }
@@ -21,7 +25,11 @@ export const CHAMPIONS: ChampionSummary[] = [
     name: 'Ironclad',
     role: 'TOP',
     analogue: 'tank / bruiser',
-    sprite: { sheet: 'towers', width: 57, height: 64 },
+    // No matching tank/bruiser character sheet ships in public/sprites (only
+    // jinx/katarina/lux/teemo/veigar) — fall back to a hue badge rather than
+    // showing the unrelated turret sprite as a "champion".
+    sprite: null,
+    hue: 60,
     passive: {
       name: 'Perseverance',
       description: 'Out of combat for 7s: regenerate 1.5% max HP per second.',
@@ -39,7 +47,8 @@ export const CHAMPIONS: ChampionSummary[] = [
     sprite: { sheet: 'lux', width: 28, height: 31 },
     passive: {
       name: 'Arcane Mark',
-      description: 'Abilities mark targets for 4s; the next ability detonates the mark for bonus magic damage.',
+      description:
+        'Abilities mark targets for 4s; the next ability detonates the mark for bonus magic damage.',
     },
     ultimate: {
       name: 'Beam of Ruin',
@@ -88,7 +97,8 @@ export const CHAMPIONS: ChampionSummary[] = [
     },
     ultimate: {
       name: 'Shadowstrike',
-      description: 'Locks onto a visible enemy and blinks to them for 150 + 80% AD physical damage.',
+      description:
+        'Locks onto a visible enemy and blinks to them for 150 + 80% AD physical damage.',
     },
   },
   {
@@ -99,7 +109,8 @@ export const CHAMPIONS: ChampionSummary[] = [
     sprite: { sheet: 'teemo', width: 28, height: 40 },
     passive: {
       name: 'Guerrilla Warfare',
-      description: 'Standing still for 2s camouflages you from jungle monsters; breaking it grants +50% attack speed for 3s.',
+      description:
+        'Standing still for 2s camouflages you from jungle monsters; breaking it grants +50% attack speed for 3s.',
     },
     ultimate: {
       name: 'Snare Trap',
