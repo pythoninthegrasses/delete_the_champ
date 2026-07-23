@@ -1,78 +1,143 @@
 # Talk notes: `npx skills` demo
 
-Not committed to the `no-skills`/`skills` branches — kept on `main` so the demo
-branches' diff stays clean and presentable.
+Not committed to the `no-skills`/`skills`/`impeccable` branches — kept on `main`
+so each demo branch's diff stays clean and presentable.
 
 ## Setup recap
 
-Both branches start from the same commit (`chore: scaffold llmao teaser demo
-baseline`), get the identical brief (`PROMPT.md`), and were built by a fresh
-Sonnet 5 agent with no web search / no internet access. The only difference
-going in: the `skills` branch has
+All three branches start from the same commit (`chore: scaffold llmao teaser
+demo baseline`) or its descendants, get the identical brief (`PROMPT.md`), and
+were built by fresh Sonnet 5 agents with no web search / no internet access.
+
+```
+main
+ └─ no-skills   (plain build, no skills)
+     ├─ skills       (+ astro, chrome-devtools-axi)
+     └─ impeccable   (+ impeccable, design-only pass over the no-skills page)
+```
+
+`skills` branches off the shared baseline and gets its own independent build.
+`impeccable` branches off the **finished `no-skills` page** — same content,
+same copy, same bug — so its diff is a pure design delta, nothing else.
+
+Every branch builds cleanly from a fresh `deno task install && deno task
+build` (verified independently; build artifacts are gitignored, not
+committed).
+
+## The arc: plain → verify → glow up
+
+### 1. `no-skills` — baseline
+
+Sonnet 5, offline, no skills. Produces a working but unremarkable Astro page:
+Inter everywhere, a cyan→purple gradient run straight across the `llmao`
+wordmark, uniform icon+heading+text champion cards. Ships one real bug (next
+section).
+
+### 2. `skills` (astro + chrome-devtools-axi) — a real catch, otherwise minor
 
 ```bash
 git diff no-skills skills -- .claude
 ```
 
-→ two files added, nothing else: `.claude/skills/astro/SKILL.md` and
-`.claude/skills/chrome-devtools-axi/SKILL.md` (200 lines total), installed with:
+→ two files, nothing else: `.claude/skills/astro/SKILL.md` and
+`.claude/skills/chrome-devtools-axi/SKILL.md`, installed with:
 
 ```bash
 npx skills add https://github.com/astrolicious/agent-skills --skill astro
 npx skills add kunchenguid/chrome-devtools-axi --skill chrome-devtools-axi
 ```
 
-Both branches build cleanly from a fresh `deno task install && deno task build`
-(verified independently, artifacts not committed).
+**The headline moment:** `reference/` mirrors six champions, but only five
+champion sprite sheets exist (no `Ironclad` sprite). The `no-skills` build
+silently reused the **`towers` (turret) sprite** as Ironclad's icon — a
+visible, misleading bug that shipped with nothing to catch it
+(`git show no-skills:src/data/content.ts` line ~24). The `skills` build used
+`chrome-devtools-axi` to render its own preview in headless Chrome, pull the
+accessibility tree, and screenshot both viewports — it caught the mismatch
+itself and replaced it with a hue-tinted monogram badge.
 
-## The headline contrast — a real bug the skills run caught
+Be honest about the rest: beyond that catch, the `skills` diff is
+incremental — an extracted `ChampionCard.astro`, `role="img"`/`aria-label` on
+the sprite icon, one mobile grid fix, `compressHTML: true` — and partly offset
+by regressions the run introduced (deleted `tsconfig.json` strict mode and
+`src/env.d.ts`, dropped an `.sr-only` utility and a global `img` reset). The
+`astro` skill's guidance was mostly generic project-structure/CLI knowledge
+that didn't change anything — the build only touched stable-since-v2 Astro
+APIs the model already knew. **`chrome-devtools-axi` is what actually changed
+the outcome; `astro` mattered less than expected for a page this simple.**
 
-Neither champion roster nor sprite set is a clean match: `reference/` mirrors
-six champions, but only five champion sprite sheets exist (`jinx`, `katarina`,
-`lux`, `teemo`, `veigar`) — there's no sprite for `Ironclad`.
+Live-demo friction worth mentioning: `npx -y chrome-devtools-axi` itself
+misrouted in the sandbox (npx parsed the package name into npm's own arg
+parser); the agent worked around it with `npm exec -y -- chrome-devtools-axi
+<cmd>`. Skills don't remove all friction — they give the agent a path through
+it and something to verify against, instead of silently shipping.
 
-- **`no-skills` build** silently reused the **`towers` (turret) sprite** as
-  Ironclad's champion icon — a visible, misleading bug that shipped in the
-  final static build with nothing to catch it. See
-  `git show no-skills:src/data/content.ts` line ~24.
-- **`skills` build**: after `deno task build`, the agent used
-  `chrome-devtools-axi` to actually render the preview in headless Chrome,
-  pull the accessibility tree, and screenshot both viewports. It caught the
-  mismatch itself (Ironclad's icon isn't a character, it's a turret), and
-  replaced it with a hue-tinted monogram badge instead of shipping it.
+### 3. `impeccable` — the visual payoff (and its own honest asterisk)
 
-This is the clip to show: same prompt, same missing asset, same model — one
-build ships a visible content bug, the other one catches and fixes it, because
-one had a tool that could actually *look at* its own output.
+```bash
+git diff no-skills impeccable -- . ':!.claude' ':!skills-lock.json'
+# → PRODUCT.md, DESIGN.md, src/pages/index.astro, src/styles/global.css
+```
 
-## Secondary contrasts
+Installed the same way as the other two:
 
-- **Structure**: the `skills` build refactored to an extracted
-  `ChampionCard.astro` component and gave the sprite icon
-  `role="img"`/`aria-label` (accessibility annotations it added off the back of
-  inspecting the a11y tree). The `no-skills` build kept everything inline in
-  `index.html`/`index.astro` with no accessibility pass.
-- **Astro skill impact was minor in practice** — the subagent report says its
-  guidance was mostly generic (CLI/project-structure conventions) and didn't
-  change anything the model would've gotten right anyway from training data,
-  since only stable-since-v2 Astro APIs were used. Framed honestly in the
-  talk: for a fast-moving library the astro skill's value shows up more on
-  *newer* APIs than the ones this small demo exercised. The chrome-devtools-axi
-  skill was the one that actually changed the outcome.
-- **Environment friction worth mentioning live**: `npx -y chrome-devtools-axi`
-  itself misbehaved in the subagent's sandbox (npx misrouted the package name
-  into npm's own arg parser); the agent worked around it with
-  `npm exec -y -- chrome-devtools-axi <cmd>`. Good live-demo talking point on
-  its own — skills don't remove all friction, but they gave the agent a path
-  to work around it and still verify its output, instead of just not checking.
+```bash
+npx skills add pbakaus/impeccable
+```
+
+[Impeccable](https://github.com/pbakaus/impeccable) is a *design-vocabulary*
+skill (23 commands — `polish`, `bolder`, `delight`, `animate`, `critique`,
+`audit`, …) whose stated purpose is killing "AI-generated UI tells": *"Inter
+for everything, purple-to-blue gradients, cards nested in cards."* The
+`no-skills` page has both of the named tells verbatim. Its 58 detector rules
+run with **no LLM and no API key** — pure static analysis, holds under
+"offline."
+
+Branched from the finished `no-skills` page (same copy, same champions, same
+Ironclad-sprite bug — content was explicitly out of scope for this pass) and
+ran `impeccable init` → `polish` (+ `layout`/`typeset`/`colorize` per its own
+guidance) against the existing markup/CSS only:
+
+- **Gradient text → solid color + glow.** The wordmark's `background-clip:
+  text` cyan→purple run is exactly the anti-pattern impeccable names. Replaced
+  with solid `--accent` + a matched `text-shadow` — same neon read, not the
+  tell. Detector confirms: 1 finding (`gradient-text`) before → 0 after.
+- **Monospace given a real job.** HUD tags, role labels, room code, and stat
+  columns now render in a mono stack with tabular numerals; Inter is reserved
+  for prose/headings — addresses "Inter for everything" without inventing a
+  fake second display face.
+- **Card grid → roster list.** The uniform icon+heading+text champion cards
+  (explicitly banned in impeccable's craft-floor guidance) became a single
+  panel with hairline-divided rows — reads like a champion-select screen, not
+  a SaaS template grid.
+
+**The asterisk, worth saying out loud:** the row-layout redesign introduced
+its own real bug during verification — Ironclad's role text ("tank /
+bruiser") overflowed a fixed-width flex column and visually collided with the
+passive-ability text next to it (`.champion-meta` had no `flex-wrap`). Caught
+by eye during a manual screenshot check, not by the skill itself, and fixed in
+a follow-up commit (`fix: prevent champion role text from overflowing into
+ability column`). Good, honest line for the talk: *a design-polish skill still
+needs a second pass — it changes what you're guarding against, not whether you
+still need to look.*
+
+`live` mode (interactive browser iteration) and any LLM-backed critique/audit
+sub-agents weren't available in this sandbox (need a running browser session /
+API key) — the build used the static detector plus direct reading of the
+skill's reference docs instead.
 
 ## Suggested narration order
 
-1. Show `git log --oneline --all --graph` — same baseline, two branches.
-2. Show the two-file `.claude/skills` diff — that's the *entire* setup cost.
-3. Show Ironclad's card side by side (screenshot both `dist/index.html`) —
-   turret icon vs. monogram badge.
-4. Explain why: chrome-devtools-axi let the skills agent literally see what it
-   shipped; the no-skills agent had no way to check.
-5. One line on `npx skills add <repo> --skill <name>` syntax + note it defaults
-   to project-local `.claude/skills/`, so this is fully reproducible/committable.
+1. `git log --oneline --all --graph --decorate` — one baseline, three branches,
+   one variable each.
+2. `git diff no-skills skills -- .claude` — two files. That's the entire setup
+   cost of skills #1 and #2.
+3. Ironclad's card, `no-skills` vs `skills` — turret icon vs. monogram badge.
+   Explain why: chrome-devtools-axi let the agent literally see what it
+   shipped.
+4. Say plainly that `astro`'s contribution here was smaller than you'd
+   expect — the honesty lands better than oversetting it.
+5. `no-skills` vs `impeccable` hero, side by side — gradient wordmark vs. solid
+   glow; card grid vs. roster list. This is the visual "wow."
+6. Land on the overflow bug and the fix commit — the twist that keeps it
+   honest: skills change your leverage, not your obligation to verify.
