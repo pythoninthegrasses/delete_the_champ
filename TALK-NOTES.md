@@ -10,14 +10,14 @@ baseline`), get the identical brief (`PROMPT.md`), and were built by a fresh
 Sonnet 5 agent with no web search / no internet access. The only difference
 going in: the `skills` branch has
 
-```
+```bash
 git diff no-skills skills -- .claude
 ```
 
 → two files added, nothing else: `.claude/skills/astro/SKILL.md` and
 `.claude/skills/chrome-devtools-axi/SKILL.md` (200 lines total), installed with:
 
-```
+```bash
 npx skills add https://github.com/astrolicious/agent-skills --skill astro
 npx skills add kunchenguid/chrome-devtools-axi --skill chrome-devtools-axi
 ```
