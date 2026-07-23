@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3.0"
+
+set: ['e', 'u', 'pipefail']
+shopt: ['globstar']
+
+includes:
+  deno:
+    taskfile: ./taskfiles/deno.yml
+
+tasks:
+  default:
+    desc: "Default task"
+    cmds:
+      - task --list
+
+  dev:
+    desc: "Run the Astro dev server"
+    cmds:
+      - task: deno:dev
+
+  build:
+    desc: "Build the Astro site for production"
+    cmds:
+      - task: deno:build
+
+  preview:
+    desc: "Preview the production build"
+    cmds:
+      - task: deno:preview
+
+  check:
+    desc: "Type-check with astro check"
+    cmds:
+      - task: deno:check
+
+  clean:
+    desc: "Clean all build artifacts"
+    cmds:
+      - task: deno:clean

@@ -1,0 +1,398 @@
+{
+  "frames": {
+    "blue_outer_idle": {
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_outer_firing": {
+      "frame": {
+        "x": 62,
+        "y": 1,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_outer_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 1,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_outer_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 1,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inner_idle": {
+      "frame": {
+        "x": 1,
+        "y": 69,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inner_firing": {
+      "frame": {
+        "x": 62,
+        "y": 69,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inner_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 69,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inner_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 69,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibturret_idle": {
+      "frame": {
+        "x": 1,
+        "y": 137,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibturret_firing": {
+      "frame": {
+        "x": 62,
+        "y": 137,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibturret_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 137,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibturret_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 137,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibitor_idle": {
+      "frame": {
+        "x": 1,
+        "y": 205,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibitor_firing": {
+      "frame": {
+        "x": 62,
+        "y": 205,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibitor_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 205,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_inhibitor_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 205,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_nexus_idle": {
+      "frame": {
+        "x": 1,
+        "y": 273,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_nexus_firing": {
+      "frame": {
+        "x": 62,
+        "y": 273,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_nexus_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 273,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "blue_nexus_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 273,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_outer_idle": {
+      "frame": {
+        "x": 1,
+        "y": 341,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_outer_firing": {
+      "frame": {
+        "x": 62,
+        "y": 341,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_outer_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 341,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_outer_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 341,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inner_idle": {
+      "frame": {
+        "x": 1,
+        "y": 409,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inner_firing": {
+      "frame": {
+        "x": 62,
+        "y": 409,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inner_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 409,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inner_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 409,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibturret_idle": {
+      "frame": {
+        "x": 1,
+        "y": 477,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibturret_firing": {
+      "frame": {
+        "x": 62,
+        "y": 477,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibturret_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 477,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibturret_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 477,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibitor_idle": {
+      "frame": {
+        "x": 1,
+        "y": 545,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibitor_firing": {
+      "frame": {
+        "x": 62,
+        "y": 545,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibitor_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 545,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_inhibitor_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 545,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_nexus_idle": {
+      "frame": {
+        "x": 1,
+        "y": 613,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_nexus_firing": {
+      "frame": {
+        "x": 62,
+        "y": 613,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_nexus_damaged": {
+      "frame": {
+        "x": 123,
+        "y": 613,
+        "w": 57,
+        "h": 64
+      }
+    },
+    "red_nexus_destroyed": {
+      "frame": {
+        "x": 184,
+        "y": 613,
+        "w": 57,
+        "h": 64
+      }
+    }
+  },
+  "meta": {
+    "image": "sheet.png",
+    "size": {
+      "w": 244,
+      "h": 680
+    },
+    "frameSize": {
+      "w": 57,
+      "h": 64
+    },
+    "scale": "1"
+  },
+  "animations": {
+    "blue_outer": [
+      "blue_outer_idle",
+      "blue_outer_firing",
+      "blue_outer_damaged",
+      "blue_outer_destroyed"
+    ],
+    "blue_inner": [
+      "blue_inner_idle",
+      "blue_inner_firing",
+      "blue_inner_damaged",
+      "blue_inner_destroyed"
+    ],
+    "blue_inhibturret": [
+      "blue_inhibturret_idle",
+      "blue_inhibturret_firing",
+      "blue_inhibturret_damaged",
+      "blue_inhibturret_destroyed"
+    ],
+    "blue_inhibitor": [
+      "blue_inhibitor_idle",
+      "blue_inhibitor_firing",
+      "blue_inhibitor_damaged",
+      "blue_inhibitor_destroyed"
+    ],
+    "blue_nexus": [
+      "blue_nexus_idle",
+      "blue_nexus_firing",
+      "blue_nexus_damaged",
+      "blue_nexus_destroyed"
+    ],
+    "red_outer": [
+      "red_outer_idle",
+      "red_outer_firing",
+      "red_outer_damaged",
+      "red_outer_destroyed"
+    ],
+    "red_inner": [
+      "red_inner_idle",
+      "red_inner_firing",
+      "red_inner_damaged",
+      "red_inner_destroyed"
+    ],
+    "red_inhibturret": [
+      "red_inhibturret_idle",
+      "red_inhibturret_firing",
+      "red_inhibturret_damaged",
+      "red_inhibturret_destroyed"
+    ],
+    "red_inhibitor": [
+      "red_inhibitor_idle",
+      "red_inhibitor_firing",
+      "red_inhibitor_damaged",
+      "red_inhibitor_destroyed"
+    ],
+    "red_nexus": [
+      "red_nexus_idle",
+      "red_nexus_firing",
+      "red_nexus_damaged",
+      "red_nexus_destroyed"
+    ]
+  }
+}

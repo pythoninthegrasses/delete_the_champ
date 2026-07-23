@@ -1,0 +1,30 @@
+{
+  "$schema": "https://deno.land/x/deno/cli/schemas/config-file.v1.json",
+
+  // Enable node_modules directory for Astro/Vite compatibility
+  "nodeModulesDir": "auto",
+
+  // Tasks for common operations (use `deno task <name>` to run)
+  "tasks": {
+    "install": "deno install --node-modules-dir=auto",
+    "dev": "deno run -A node_modules/.bin/astro dev --host 0.0.0.0 --port 6420",
+    "build": "deno run -A node_modules/.bin/astro build",
+    "preview": "deno run -A node_modules/.bin/astro preview --host 0.0.0.0 --port 6420",
+    "check": "deno run -A node_modules/.bin/astro check"
+  },
+
+  "fmt": {
+    "include": ["src/**/*.astro", "src/**/*.ts", "src/**/*.js"],
+    "exclude": [
+      "dist/",
+      ".astro/",
+      "node_modules/",
+      "*.lock"
+    ],
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "semiColons": true,
+    "singleQuote": true,
+    "proseWrap": "preserve"
+  }
+}

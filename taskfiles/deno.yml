@@ -1,0 +1,70 @@
+version: "3.0"
+
+set: ['e', 'u', 'pipefail']
+shopt: ['globstar']
+
+tasks:
+  install:
+    desc: "Install dependencies via Deno"
+    cmds:
+      - deno install --node-modules-dir=auto
+    sources:
+      - "{{.ROOT_DIR}}/package.json"
+    generates:
+      - "{{.ROOT_DIR}}/node_modules/**/*"
+    status:
+      - test -d "{{.ROOT_DIR}}/node_modules"
+    silent: true
+
+  dev:
+    desc: "Run the Astro dev server"
+    cmds:
+      - deno task dev
+
+  build:
+    desc: "Build the Astro site for production"
+    cmds:
+      - deno task build
+
+  preview:
+    desc: "Preview the production build"
+    cmds:
+      - deno task preview
+
+  check:
+    desc: "Type-check with astro check"
+    cmds:
+      - deno task check
+
+  clean:
+    desc: "Clean deno artifacts"
+    cmds:
+      - rm -rf {{.ROOT_DIR}}/node_modules
+      - rm -rf {{.ROOT_DIR}}/dist
+      - rm -rf {{.ROOT_DIR}}/.astro
+      - rm -rf {{.ROOT_DIR}}/deno.lock
+    silent: true
+
+  outdated:
+    desc: "Check for outdated dependencies"
+    cmds:
+      - deno outdated || true
+    silent: true
+
+  cache-clean:
+    desc: "Clean deno cache"
+    cmds:
+      - deno cache --reload
+    silent: true
+
+  check-deps:
+    desc: "Check if deno is installed"
+    cmds:
+      - |
+        echo "Checking deno dependencies..."
+        if ! command -v deno &> /dev/null; then
+          echo "deno not found. Install from https://deno.com"
+          exit 1
+        fi
+        echo "deno version: $(deno --version | head -1)"
+    silent: true

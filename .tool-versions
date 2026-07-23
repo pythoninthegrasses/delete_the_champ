@@ -1,0 +1,7 @@
+act               0.2.89
+actionlint        1.7.12
+deno              2.5.1
+jq                latest
+markdownlint-cli2 latest
+nodejs            24.12.0
+prek              0.3.2

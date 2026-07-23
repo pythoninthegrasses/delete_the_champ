@@ -1,0 +1,9 @@
+{
+  "name": "llmao-teaser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "astro": "^5.1.0"
+  }
+}
