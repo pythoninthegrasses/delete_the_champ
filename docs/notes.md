@@ -6,7 +6,7 @@ so each demo branch's diff stays clean and presentable.
 ## Setup recap
 
 All three branches start from the same commit (`chore: scaffold llmao teaser
-demo baseline`) or its descendants, get the identical brief (`PROMPT.md`), and
+demo baseline`) or its descendants, get the identical brief (`docs/prompt.md`), and
 were built by fresh Sonnet 5 agents with no web search / no internet access.
 
 ```text

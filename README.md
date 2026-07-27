@@ -17,7 +17,7 @@ changed between them: whether AI skills are installed.
     lets the agent render its own build in headless Chrome and inspect the
     accessibility tree to verify its output, instead of guessing.
 
-Both branches receive the exact same brief: [`PROMPT.md`](./PROMPT.md).
+Both branches receive the exact same brief: [`docs/prompt.md`](./docs/prompt.md).
 
 ## Source material
 
@@ -53,6 +53,6 @@ git checkout no-skills   # or: git checkout skills
 ```
 
 then run a fresh Claude Code session (Sonnet 5, web search disabled) with
-`PROMPT.md` as the task.
+`docs/prompt.md` as the task.
 
-See `NOTES.md` (on `main`) for the observed contrast between the branches.
+See `docs/notes.md` (on `main`) for the observed contrast between the branches.
