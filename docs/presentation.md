@@ -335,15 +335,15 @@ just not as precisely, and not offline.
 
 [.text: alignment(left)]
 [.list: alignment(left)]
+[.autoscale: false]
+[.inline-code: text-scale(0.7)]
 
 # **Try It**
 
-```bash
-npx skills add https://github.com/astrolicious/agent-skills --skill astro
-npx skills add kunchenguid/chrome-devtools-axi --skill chrome-devtools-axi
-npx skills add pbakaus/impeccable
-```
+`npx skills add https://github.com/astrolicious/agent-skills --skill astro`
+`npx skills add kunchenguid/chrome-devtools-axi --skill chrome-devtools-axi`
+`npx skills add pbakaus/impeccable`
 
-Repo: `delete_the_champ`, branches `no-skills` / `skills` / `impeccable`
+![inline original](img/qr.png)
 
 ^ Thanks for watching, happy to discuss offline.
