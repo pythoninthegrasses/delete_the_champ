@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "deckset": {
+      "source": "joannis/claude-skills",
+      "sourceType": "github",
+      "skillPath": "deckset/SKILL.md",
+      "computedHash": "c260ae4c549b2a4442fc27b58ab67d2c67679fb8f7622b804a1ed1d7c82fc7ac"
+    }
+  }
+}
