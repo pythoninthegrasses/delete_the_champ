@@ -54,3 +54,11 @@ don't replace them with plain npm scripts.
 stylelint (`--fix`), and markdownlint (`--fix`, config `.markdownlint.jsonc`).
 `deno fmt`/`deno lint` scope is `src/**/*.{ts,tsx,js,jsx}` per `deno.jsonc`'s `fmt`
 block (2-space indent, 100-col width, semicolons, single quotes).
+
+## Context7
+
+Always use Context7 MCP when I need library/API documentation, code generation, setup or configuration steps without me having to explicitly ask.
+
+### Libraries
+
+- websites/deckset_english_lproj
