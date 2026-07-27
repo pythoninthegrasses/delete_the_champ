@@ -1,6 +1,6 @@
 theme: Fira, 3
 autoscale: true
-build-lists: notFirst
+build-lists: true
 slidenumbers: true
 footer: Meetup - OKC WebDevs / Pythonistas
 code-language: bash
@@ -136,14 +136,50 @@ git diff no-skills skills -- .claude
 - Pulled the **accessibility tree**
 - Screenshotted **both viewports**
 
-The agent caught the mismatch itself: no human in the loop.
-
 ^ This is the core mechanism: the agent verified its own output instead of trusting its first draft.
 
 ---
 
 [.text: alignment(left)]
 [.list: alignment(left)]
+[.build-lists: false]
+
+# **Why It Caught the Bug**
+
+## `chrome-devtools-axi` let the agent *see* what it shipped
+
+- Rendered its own preview in **headless Chrome**
+- Pulled the **accessibility tree**
+- Screenshotted **both viewports**
+
+The agent caught the mismatch itself: no human in the loop.
+
+^ This is the core mechanism: the agent verified its own output instead of trusting its first draft.
+
+---
+
+[.text: alignment(left), text-scale(0.80)]
+[.list: alignment(left), text-scale(0.80)]
+[.autoscale: false]
+
+# **Honest Scorecard for skills**
+
+## Beyond the catch, it's incremental
+
+- **Gains:** extracted `ChampionCard.astro`, `role="img"`/`aria-label` on the sprite icon, one mobile grid fix, `compressHTML: true`
+- **Regressions:** dropped `tsconfig.json` strict mode, deleted `src/env.d.ts`, lost a `.sr-only` utility and a global `img` reset
+- **`astro` skill's guidance:** mostly generic project-structure/CLI knowledge that didn't change anything; stable-since-v2 APIs the model already knew
+
+^ Live-demo friction: npx -y chrome-devtools-axi misrouted in the sandbox; the agent worked around it with npm exec -y -- chrome-devtools-axi.
+
+^ Skills don't remove all friction: they give the agent a path through it, and something to verify against.
+
+---
+
+[.text: alignment(left), text-scale(0.80)]
+[.list: alignment(left), text-scale(0.80)]
+[.autoscale: false]
+[.build-lists: false]
 
 # **Honest Scorecard for skills**
 
@@ -161,8 +197,33 @@ The agent caught the mismatch itself: no human in the loop.
 
 ---
 
-[.text: alignment(left)]
-[.list: alignment(left)]
+[.text: alignment(left), text-scale(0.80)]
+[.list: alignment(left), text-scale(0.80)]
+[.autoscale: false]
+
+# **Branch 3: `impeccable`**
+
+## A design-vocabulary skill
+
+```bash
+npx skills add pbakaus/impeccable
+```
+
+- 23 commands: `polish`, `bolder`, `delight`, `animate`, `critique`, `audit`, …
+- **58 detector rules, no LLM, no API key**: pure static analysis
+- Targets named AI-UI tells: *"`Inter` for everything, purple-to-blue gradients,
+  cards nested in cards"*
+
+^ Branched off the finished no-skills page: same copy, same champions, same Ironclad bug; content was explicitly out of scope for this pass.
+
+^ Holds under "offline": no network call, no model call, just rules.
+
+---
+
+[.text: alignment(left), text-scale(0.80)]
+[.list: alignment(left), text-scale(0.80)]
+[.autoscale: false]
+[.build-lists: false]
 
 # **Branch 3: `impeccable`**
 
@@ -236,8 +297,26 @@ into the passive-ability text next to it (`.champion-meta` had no
 
 ---
 
-[.text: alignment(left)]
-[.list: alignment(left)]
+[.text: alignment(left), text-scale(0.75)]
+[.list: alignment(left), text-scale(0.75)]
+[.autoscale: false]
+
+# **Takeaway**
+
+## Skills change your leverage, not your obligation to verify
+
+- `chrome-devtools-axi`: the agent could *see* its own output and catch a real bug
+- `impeccable`: 58 offline rules caught named anti-patterns no eyeballing would flag by habit
+- Both still needed a manual review; leverage isn't a replacement for verification
+
+^ This is the line to leave the room with.
+
+---
+
+[.text: alignment(left), text-scale(0.75)]
+[.list: alignment(left), text-scale(0.75)]
+[.autoscale: false]
+[.build-lists: false]
 
 # **Takeaway**
 
