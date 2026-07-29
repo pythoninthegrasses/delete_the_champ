@@ -15,6 +15,11 @@ tasks:
     cmds:
       - task --list
 
+  install:
+    desc: "Install dependencies via Deno"
+    cmds:
+      - task: deno:install
+
   dev:
     desc: "Run the Astro dev server"
     cmds:
