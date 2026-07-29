@@ -62,3 +62,4 @@ Always use Context7 MCP when I need library/API documentation, code generation, 
 ### Libraries
 
 - websites/deckset_english_lproj
+- websites/taskfile_dev
