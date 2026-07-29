@@ -1,4 +1,4 @@
-theme: Fira, 3
+theme: Next!!, 3
 autoscale: true
 build-lists: true
 slidenumbers: true
@@ -56,13 +56,10 @@ main
 
 ## Skills vs. trusting an offline agent
 
-**Without web access**, an agent falls back on training data and best guesses; it can't verify what it doesn't know, and it can't see what it ships.
-
-**Skills** hand it something concrete: a way to check its own work, or domain-specific judgment it wouldn't otherwise apply.
-
-**The honest caveat:** web search/fetch would close *some* of these gaps too.
-
-Skills close them more precisely and work offline.
+- **Without web access**, an agent falls back on training data and best guesses; it can't verify what it doesn't know, and it can't see what it ships.
+- **Skills** hand it something concrete: a way to check its own work, or domain-specific judgment it wouldn't otherwise apply.
+- **The honest caveat:** web search/fetch would close *some* of these gaps too.
+- Skills close them more precisely and work offline.
 
 ^ This isn't "skills vs nothing." It's skills vs. an agent flying blind on a specific language/framework/library.
 
@@ -84,7 +81,7 @@ Skills close them more precisely and work offline.
 
 ^ Nothing wrong with this page at a glance. That's the point: it looks fine until you look closer.
 
-^ Bug is in the ironclad card showing a random turret
+^ Bug is in the ironclad card showing a random turret (slide 7)
 
 ---
 
@@ -160,6 +157,7 @@ The agent caught the mismatch itself: no human in the loop.
 
 [.text: alignment(left), text-scale(0.80)]
 [.list: alignment(left), text-scale(0.80)]
+[.inline-code: text-scale(0.80)]
 [.autoscale: false]
 
 # **Honest Scorecard for skills**
@@ -178,6 +176,7 @@ The agent caught the mismatch itself: no human in the loop.
 
 [.text: alignment(left), text-scale(0.80)]
 [.list: alignment(left), text-scale(0.80)]
+[.inline-code: text-scale(0.80)]
 [.autoscale: false]
 [.build-lists: false]
 
@@ -256,6 +255,8 @@ The `no-skills` page has both tells **verbatim**.
 ![inline fit](img/cmp-hero.png)
 
 ^ Gradient wordmark → solid `--accent` + matched glow. Detector: 1 finding (`gradient-text`) before, 0 after. Same neon read as before; just not the anti-pattern impeccable names.
+
+^ Note that the agent *still* missed the gradient in the "Coming soon" button
 
 ---
 
