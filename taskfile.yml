@@ -22,21 +22,25 @@ tasks:
 
   dev:
     desc: "Run the Astro dev server"
+    deps: [install]
     cmds:
       - task: deno:dev
 
   build:
     desc: "Build the Astro site for production"
+    deps: [install]
     cmds:
       - task: deno:build
 
   preview:
     desc: "Preview the production build"
+    deps: [install]
     cmds:
       - task: deno:preview
 
   check:
     desc: "Type-check with astro check"
+    deps: [install]
     cmds:
       - task: deno:check
 
