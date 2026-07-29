@@ -7,7 +7,7 @@ tasks:
   install:
     desc: "Install dependencies via Deno"
     cmds:
-      - deno install --node-modules-dir=auto
+      - deno install --node-modules-dir=auto --allow-scripts=npm:sharp
     sources:
       - "{{.ROOT_DIR}}/package.json"
     generates:
