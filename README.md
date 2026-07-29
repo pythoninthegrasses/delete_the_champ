@@ -20,10 +20,7 @@ git clone https://github.com/pythoninthegrass/delete_the_champ.git && cd delete_
 # checkout the naive branch
 git switch <no-skills|skills|impeccable>
 
-# install the deps 
-task install
-
-# run the server
+# run the server (installs deps first, if needed)
 task dev   # ctrl-c to stop
 
 # open http://localhost:6420
@@ -32,7 +29,8 @@ task dev   # ctrl-c to stop
 Each `task dev` serves the branch's build at `http://localhost:6420`. Compare
 what got built across the three tabs.
 
-No `task`? Use `deno task dev` instead (same commands, no root taskfile).
+No `task`? Use `deno install --node-modules-dir=auto && deno task dev` instead
+(same commands, no root taskfile).
 
 ## Why they look different
 
