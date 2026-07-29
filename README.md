@@ -1,58 +1,46 @@
 # delete_the_champ
 
-Demo repo for a talk on adding AI skills to a repo via `npx skills`.
+Demo for a talk on adding AI skills to a repo via `npx skills`. Three branches
+build the same Astro teaser page from the same brief
+([`docs/prompt.md`](./docs/prompt.md)), with different skills available to the
+agent:
 
-## What this is
+| Branch | What the agent had |
+| --- | --- |
+| `no-skills` | Nothing. Baseline. |
+| `skills` | `astro` (current Astro conventions) + `chrome-devtools-axi` (can screenshot/inspect its own build) |
+| `impeccable` | Same skills, plus tighter guardrails on how they're used |
 
-Two branches build the identical task — an Astro static teaser page for
-`llmao` (an unreleased League-of-Legends-style clone) — under identical
-conditions (Sonnet 5, no web search, offline), with exactly one variable
-changed between them: whether AI skills are installed.
+## Try it in 60 seconds
 
-- **`no-skills`** — baseline only. The agent has no `.claude/skills/`.
-- **`skills`** — baseline plus two skills installed via `npx skills add`:
-  - [`astro`](https://github.com/astrolicious/agent-skills) — current Astro
-    project conventions, so the agent isn't relying on stale training data.
-  - [`chrome-devtools-axi`](https://github.com/kunchenguid/chrome-devtools-axi) —
-    lets the agent render its own build in headless Chrome and inspect the
-    accessibility tree to verify its output, instead of guessing.
+```bash
+# clone the repo
+git clone https://github.com/pythoninthegrass/delete_the_champ.git && cd delete_the_champ
 
-Both branches receive the exact same brief: [`docs/prompt.md`](./docs/prompt.md).
+# checkout the naive branch
+git switch <no-skills|skills|impeccable>
 
-## Source material
+# install the deps 
+task install
 
-`reference/` mirrors real files from `~/git/llmao` verbatim (champion
-definitions, map/objective constants, the existing landing page, design docs)
-so the agent has a genuine brand and content source to build from, fully
-offline. `public/` mirrors the shippable assets (favicon, champion sprite
-sheets, an optimized map texture). Riot-IP-flagged source art from `llmao`'s
-gitignored `img/` directory is intentionally excluded.
+# run the server
+task dev   # ctrl-c to stop
 
-## Toolchain
-
-Deno + [Task](https://taskfile.dev), mirroring the `llmao` project's own
-setup, retargeted from Vite/SvelteKit to Astro:
-
-```
-deno task install   # deno install --node-modules-dir=auto
-deno task dev        # astro dev
-deno task build       # astro build -> dist/
-deno task preview     # astro preview
-deno task check       # astro check
+# open http://localhost:6420
 ```
 
-(Or `task install`, `task build`, etc. via the root `taskfile.yml`.)
+Each `task dev` serves the branch's build at `http://localhost:6420`. Compare
+what got built across the three tabs.
 
-Pre-commit hooks (`prek`, see `.pre-commit-config.yml`) run deno fmt/lint,
-stylelint, and markdownlint on changed files.
+No `task`? Use `deno task dev` instead (same commands, no root taskfile).
 
-## Reproducing the demo
+## Why they look different
 
-```
-git checkout no-skills   # or: git checkout skills
-```
+Read [`docs/notes.md`](./docs/notes.md) for the observed contrast and
+[`docs/presentation.pdf`](./docs/presentation.pdf) for the talk deck.
 
-then run a fresh Claude Code session (Sonnet 5, web search disabled) with
-`docs/prompt.md` as the task.
+## Source material (read-only, for the agent to build from)
 
-See `docs/notes.md` (on `main`) for the observed contrast between the branches.
+`reference/` mirrors real files from `~/git/llmao` (a currently private game
+repo) — champion definitions, map constants, the existing landing page.
+`public/` has the matching shippable assets (favicon, sprites, map texture).
