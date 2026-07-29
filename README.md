@@ -17,7 +17,7 @@ agent:
 # clone the repo
 git clone https://github.com/pythoninthegrass/delete_the_champ.git && cd delete_the_champ
 
-# checkout the naive branch
+# checkout the feature branch
 git switch <no-skills|skills|impeccable>
 
 # run the server (installs deps first, if needed)
